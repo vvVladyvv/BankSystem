@@ -23,12 +23,49 @@ while (true)
     }
     else if (options == 1)
     {
+
         Console.WriteLine("Enter your username: ");
-        string? username = Console.ReadLine();
+        string? username = Console.ReadLine()?.Trim();
+        if (string.IsNullOrWhiteSpace(username))
+        {
+            Console.WriteLine("Username cannot be empty.");
+            continue;
+        }
+        else if (username.Length < 3)
+        {
+            Console.WriteLine("User must be 3 characters minimum");
+            continue;
+        }
+        else if (username.All(char.IsDigit))
+        {
+            Console.WriteLine("User cant be only numbers");
+            continue;
+        }
         Console.WriteLine("Enter your email: ");
-        string? email = Console.ReadLine();
+        string? email = Console.ReadLine()?.Trim();
+        if (string.IsNullOrWhiteSpace(email))
+        {
+            Console.WriteLine("Email cannot be empty.");
+            continue;
+        }
+        else if (!email.Contains("@gmail.com"))
+        {
+            Console.WriteLine("Invalid Email! Must contain [@gmail.com]");
+            continue;
+        }
         Console.WriteLine("Enter your password: ");
-        string? password = Console.ReadLine();
+        string? password = Console.ReadLine()?.Trim();
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            Console.WriteLine("Password cannot be empty.");
+            continue;
+        }
+        else if(password.Length < 6)
+        {
+            Console.WriteLine("Password must contain at least 6 characters");
+            continue;
+        }
+
 
         BankAccount Account = new BankAccount();
         id++;

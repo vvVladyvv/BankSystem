@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "jFX11WIxQSQ=",
+  "success": true,
+  "projectFilePath": "/home/vlady/Software_engineer/CSHARP/Projects/BankSystem/BankSystem.csproj",
+  "expectedPackageFiles": [
+    "/home/vlady/.nuget/packages/microsoft.aspnetcore.app.ref/10.0.14/microsoft.aspnetcore.app.ref.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}
