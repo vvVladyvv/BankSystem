@@ -5,29 +5,29 @@ using BankSystem.Accounts;
 namespace BankSystem.Services;
 public class BankServices{
     public bool RegisterAccount(BankAccount Account)
+    {
+        if (Account == null)
         {
-            if (Account == null)
-            {
                 throw new ArgumentNullException(nameof(Account), "Account cannot be null.");
-            }
-
-            if (BankAccount.users.Any(u => u.Email == Account.Email))
-            {
-                Console.WriteLine("Email already exists. Please try again.");
-                return false;
-            }
-            else
-            {
-                BankAccount.users.Add(Account);
-                return true;
-            }
         }
 
-        public bool VerifyAccount(BankAccount Account)
+        if (BankAccount.users.Any(u => u.Email == Account.Email))
+        {
+                Console.WriteLine("Email already exists. Please try again.");
+                return false;
+        }
+        else
+        {
+                BankAccount.users.Add(Account);
+                return true;
+        }
+    }
+
+    public bool VerifyAccount(BankAccount Account)
         {
             if (Account == null)
             {
-                throw new ArgumentNullException(nameof(Account), "Account cannot be null.");
+                throw new ArgumentNullException("Account cannot be null.");
             }
 
             if (BankAccount.users.Any(u => u.Email == Account.Email && u.Password == Account.Password))
@@ -39,9 +39,9 @@ public class BankServices{
             {
                 return false;
             }
-        }
+    }
 
-        public BankAccount? GetUser(int user_ID)
+    public BankAccount? GetUser(int user_ID)
         {
             foreach (BankAccount user in BankAccount.users)
             {
@@ -52,15 +52,15 @@ public class BankServices{
             }
 
             return null;
-        }
+    }
 
-        public List<BankAccount> GetUsers()
-        {
-            return BankAccount.users;
-        }
+    public List<BankAccount> GetUsers()
+    {
+        return BankAccount.users;
+    }
 
-        public string? EditUser(int userID)
-        {
+    public string? EditUser(int userID)
+    {
             BankAccount? user = BankAccount.users.FirstOrDefault(u => u.Id == userID);
 
             if (user == null)
@@ -76,10 +76,10 @@ public class BankServices{
             user.Password = Console.ReadLine();
 
             return "User updated successfully!";
-        }
+    }
 
-        public string? DeleteUser(int userID)
-        {
+    public string? DeleteUser(int userID)
+    {
             BankAccount? user = BankAccount.users.FirstOrDefault(u => u.Id == userID);
 
             if (user == null)
@@ -89,6 +89,6 @@ public class BankServices{
 
             BankAccount.users.Remove(user);
             return "User deleted successfully!";
-        }
+    }
 
 }

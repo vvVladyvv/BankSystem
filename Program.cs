@@ -42,15 +42,15 @@ while (true)
             continue;
         }
         Console.WriteLine("Enter your email: ");
-        string? email = Console.ReadLine()?.Trim();
+        string? email = Console.ReadLine()?.Trim().ToLower();
         if (string.IsNullOrWhiteSpace(email))
         {
             Console.WriteLine("Email cannot be empty.");
             continue;
         }
-        else if (!email.Contains("@gmail.com"))
+        else if (!email.Contains("@gmail.com") || email.Length <= 10 )
         {
-            Console.WriteLine("Invalid Email! Must contain [@gmail.com]");
+            Console.WriteLine("Invalid Email! Must be an valid email [example@gmail.com]");
             continue;
         }
         Console.WriteLine("Enter your password: ");
@@ -87,9 +87,28 @@ while (true)
     else if (options == 2)
     {
         Console.WriteLine("Enter your Email: ");
-        string? email = Console.ReadLine();
+        string? email = Console.ReadLine()?.Trim().ToLower();
+        if (string.IsNullOrWhiteSpace(email)) {
+            Console.WriteLine("Email cannot empty");
+            continue;
+        }
+        if (!email.Contains("@gmail.com") || email.Length <= 10)
+        {
+            Console.WriteLine("Invalid Email! Must be an valid email [example@gmail.com]");
+            continue;
+        }
         Console.WriteLine("Enter your Password: ");
-        string? password = Console.ReadLine();
+        string? password = Console.ReadLine()?.Trim();
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            Console.WriteLine("Password cant be empty");
+            continue;
+        }
+        if (password.Length < 6)
+        {
+            Console.WriteLine("Password must contain at least 6 characters.");
+            continue;
+        }
 
         BankAccount Account = new BankAccount();
         Account.Email = email;
