@@ -243,7 +243,7 @@ while (true)
     {
         Console.WriteLine("Into userID for edit: ");
         bool parseSuccess = int.TryParse(Console.ReadLine(), out int userID);
-        if (!parseSuccess)
+        if (!parseSuccess || userID <= 0 )
         {
             Console.WriteLine("Invalid user ID. Please enter a valid number.");
             continue;
